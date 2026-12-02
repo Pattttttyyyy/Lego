@@ -95,7 +95,7 @@ h2 { font-size: clamp(1.65rem,3.2vw,2.15rem); line-height: 1.25; margin-top: 5px
 .news-list a:focus-visible { outline-offset: -3px; }
 .news-list time { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; gap: 17px; margin: 18px 0 0; list-style: none; }
-.steps li { border: 1px solid var(--border); background: #111527; border-radius: 12px; padding: 20px; }
+.steps > li { border: 1px solid var(--border); background: #111527; border-radius: 12px; padding: 20px; }
 .steps h3 { font-size: 1.06rem; margin-bottom: 5px; }
 .steps p, .faq details p { color: var(--muted); }
 .faq { padding-bottom: 48px; }
@@ -131,7 +131,11 @@ dialog::backdrop { background: #070911b8; }
 .summary-note { color: var(--muted); font-size: .9rem; margin: 4px 0 12px; }
 .cart-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .cart-actions .button { padding-inline: 8px; text-align: center; }
-.line-button { background: #153828; color: #b0f1ce; border: 1px solid #397b58; }
+.cart-actions #copy-order { grid-column: 1 / -1; }
+.line-button { flex-direction: column; gap: 2px; background: #153828; color: #b0f1ce; border: 1px solid #397b58; }
+.line-button small { font-size: .875rem; font-weight: 500; }
+.contact-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.contact-list li + li { margin-top: 4px; }
 .line-button:hover { background: #1e5038; }
 .line-link { color: #b0f1ce; text-decoration: underline; text-underline-offset: 3px; }
 #copy-status { color: #d3c2ff; margin-top: 7px; font-size: .89rem; }
@@ -168,7 +172,7 @@ dialog::backdrop { background: #070911b8; }
   .product-body { padding: 10px; }
   .product-bottom { align-items: stretch; flex-direction: column; }
   .steps { grid-template-columns: 1fr; gap: 10px; }
-  .steps li { padding: 14px; }
+  .steps > li { padding: 14px; }
   .footer-inner { display: grid; justify-content: stretch; gap: 14px; padding-block: 18px; }
   .business-info { justify-self: end; }
 }
@@ -253,7 +257,10 @@ dialog::backdrop { background: #070911b8; }
       <h2 id="guide-title">購買流程</h2>
       <ol class="steps">
         <li><h3>選擇點數卡</h3><p>挑選品牌及面額，加入購物車後調整數量。</p></li>
-        <li><h3>用 LINE 詢價</h3><p>複製購物車裡的詢價單，貼到 LINE <a class="line-link" href="https://line.me/R/oaMessage/%40123456" target="_blank" rel="noopener noreferrer">@123456</a>，確認價格與庫存。</p></li>
+        <li><h3>聯絡下訂</h3><p>複製購物車裡的詢價單，選一位 LINE 客服貼上並傳送，確認價格與庫存。</p><ul class="contact-list">
+          <li><a class="line-link" href="https://lin.ee/Zt2pBLlM" target="_blank" rel="noopener noreferrer">客服 1 號 @731xdkud</a></li>
+          <li><a class="line-link" href="https://lin.ee/t7iExFP" target="_blank" rel="noopener noreferrer">客服 2 號 @szu2861n</a></li>
+        </ul></li>
         <li><h3>確認付款與發卡</h3><p>依店家回覆的方式付款，並確認點卡序號的交付方式。</p></li>
       </ol>
     </section>
@@ -283,10 +290,11 @@ dialog::backdrop { background: #070911b8; }
       <div id="cart-items" class="cart-items"></div>
       <div id="cart-summary" class="cart-summary" hidden>
         <p class="total-row"><span>展示總額</span><strong id="cart-total"></strong></p>
-        <p class="summary-note">複製詢價單後，貼到 LINE 對話中傳送，確認庫存、金額及付款方式。</p>
+        <p class="summary-note">複製詢價單後，選一位 LINE 客服貼上並傳送，確認庫存、金額及付款方式。</p>
         <div class="cart-actions">
           <button id="copy-order" class="button primary">複製詢價單</button>
-          <a class="button line-button" href="https://line.me/R/oaMessage/%40123456" target="_blank" rel="noopener noreferrer">LINE 聯繫 @123456</a>
+          <a class="button line-button" href="https://lin.ee/Zt2pBLlM" target="_blank" rel="noopener noreferrer"><span>客服 1 號</span><small>@731xdkud</small></a>
+          <a class="button line-button" href="https://lin.ee/t7iExFP" target="_blank" rel="noopener noreferrer"><span>客服 2 號</span><small>@szu2861n</small></a>
         </div>
         <p id="copy-status" role="status"></p>
         <textarea id="manual-order" aria-label="詢價清單" readonly hidden></textarea>
@@ -451,7 +459,7 @@ byId("copy-order").addEventListener("click", async () => {
   const text = orderText();
   try {
     await navigator.clipboard.writeText(text);
-    byId("copy-status").textContent = "詢價單已複製。請點「LINE 聯繫」，將詢價單貼上並傳送。";
+    byId("copy-status").textContent = "詢價單已複製。請選一位 LINE 客服，將詢價單貼上並傳送。";
   } catch {
     manualOrder.value = text;
     manualOrder.hidden = false;
