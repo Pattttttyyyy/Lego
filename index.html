@@ -94,6 +94,11 @@ h2 { font-size: clamp(1.65rem,3.2vw,2.15rem); line-height: 1.25; margin-top: 5px
 .news-list a:hover { color: var(--purple); }
 .news-list a:focus-visible { outline-offset: -3px; }
 .news-list time { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.verification-notice { margin-top: 18px; padding: 20px; border: 1px solid #cda356; border-left: 5px solid #f3c773; border-radius: 12px; background: #2a241b; }
+.verification-badge { display: inline-block; padding: 3px 9px; margin-bottom: 9px; border-radius: 5px; background: #f3c773; color: #241b0c; font-size: .8rem; font-weight: 800; }
+.verification-notice h3 { margin-bottom: 6px; color: #ffe0a3; font-size: 1.2rem; }
+.verification-notice p { color: #f5ebd7; line-height: 1.7; }
+.verification-notice strong { color: #ffe0a3; }
 .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; gap: 17px; margin: 18px 0 0; list-style: none; }
 .steps > li { border: 1px solid var(--border); background: #111527; border-radius: 12px; padding: 20px; }
 .steps h3 { font-size: 1.06rem; margin-bottom: 5px; }
@@ -255,9 +260,14 @@ dialog::backdrop { background: #070911b8; }
     </section>
     <section id="guide" class="section" aria-labelledby="guide-title">
       <h2 id="guide-title">購買流程</h2>
+      <aside class="verification-notice" aria-labelledby="verification-title">
+        <span class="verification-badge">重要提醒</span>
+        <h3 id="verification-title">新客戶驗證</h3>
+        <p>首次購買或最近 <strong>30 天內未購買</strong>的客戶，須先完成驗證後再交易。</p>
+      </aside>
       <ol class="steps">
         <li><h3>選擇點數卡</h3><p>挑選品牌及面額，加入購物車後調整數量。</p></li>
-        <li><h3>聯絡下訂</h3><p>複製購物車裡的詢價單，選一位 LINE 客服貼上並傳送，確認價格與庫存。</p><p><strong>新客戶驗證：</strong>首次購買或最近 30 天內未購買的客戶，須先完成驗證後再交易。</p><ul class="contact-list">
+        <li><h3>聯絡下訂</h3><p>複製購物車裡的詢價單，選一位 LINE 客服貼上並傳送，確認價格與庫存。</p><ul class="contact-list">
           <li><a class="line-link" href="https://lin.ee/Zt2pBLlM" target="_blank" rel="noopener noreferrer">客服 1 號 @731xdkud</a></li>
           <li><a class="line-link" href="https://lin.ee/t7iExFP" target="_blank" rel="noopener noreferrer">客服 2 號 @szu2861n</a></li>
         </ul></li>
