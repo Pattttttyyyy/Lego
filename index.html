@@ -105,8 +105,6 @@ h2 { font-size: clamp(1.65rem,3.2vw,2.15rem); line-height: 1.25; margin-top: 5px
 .fraud-notice p { color: #f5e3e8; line-height: 1.7; }
 .fraud-notice p + p { margin-top: 8px; }
 .fraud-notice strong { color: #ffd5da; }
-.steps .verification-notice { margin-top: 14px; padding: 14px; }
-.steps .verification-notice h3 { font-size: 1.06rem; margin-bottom: 6px; }
 .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; gap: 17px; margin: 18px 0 0; list-style: none; }
 .steps > li { border: 1px solid var(--border); background: #111527; border-radius: 12px; padding: 20px; }
 .steps h3 { font-size: 1.06rem; margin-bottom: 5px; }
@@ -269,25 +267,25 @@ dialog::backdrop { background: #070911b8; }
     </section>
     <section id="guide" class="section" aria-labelledby="guide-title">
       <h2 id="guide-title">購買流程</h2>
-      <aside class="fraud-notice" aria-labelledby="fraud-title">
-        <h3 id="fraud-title">防詐騙提醒</h3>
-        <p><strong>請勿因陌生人指示而購買或交付遊戲點數。</strong>請勿將點卡序號、密碼或兌換資訊交給陌生人。</p>
-        <p>若遇催促付款、要求保密，或要求將序號轉交他人等異常情況，請先停止交易，透過官方管道查證，慎防詐騙。</p>
-      </aside>
       <ol class="steps">
         <li><h3>選擇點數卡</h3><p>挑選品牌及面額，加入購物車後調整數量。</p></li>
         <li><h3>聯絡下訂</h3><p>複製購物車裡的詢價單，選一位 LINE 客服貼上並傳送，確認價格與庫存。</p><ul class="contact-list">
           <li><a class="line-link" href="https://lin.ee/Zt2pBLlM" target="_blank" rel="noopener noreferrer">客服 1 號 @731xdkud</a></li>
           <li><a class="line-link" href="https://lin.ee/t7iExFP" target="_blank" rel="noopener noreferrer">客服 2 號 @szu2861n</a></li>
         </ul>
-          <aside class="verification-notice" aria-labelledby="verification-title">
-            <span class="verification-badge">重要提醒</span>
-            <h3 id="verification-title">新客戶驗證</h3>
-            <p>首次購買或最近 <strong>30 天內未購買</strong>的客戶，須先完成驗證後再交易。</p>
-          </aside>
         </li>
         <li><h3>確認付款與發卡</h3><p>依店家回覆的方式付款，並確認點卡序號的交付方式。</p></li>
       </ol>
+      <aside class="verification-notice" aria-labelledby="verification-title">
+        <span class="verification-badge">重要提醒</span>
+        <h3 id="verification-title">新客戶驗證</h3>
+        <p>首次購買或最近 <strong>30 天內未購買</strong>的客戶，須先完成驗證後再交易。</p>
+      </aside>
+      <aside class="fraud-notice" aria-labelledby="fraud-title">
+        <h3 id="fraud-title">防詐騙提醒</h3>
+        <p><strong>請勿因陌生人指示而購買或交付遊戲點數。</strong>請勿將點卡序號、密碼或兌換資訊交給陌生人。</p>
+        <p>若遇催促付款、要求保密，或要求將序號轉交他人等異常情況，請先停止交易，透過官方管道查證，慎防詐騙。</p>
+      </aside>
     </section>
     <section id="faq" class="section faq" aria-labelledby="faq-title">
       <h2 id="faq-title">常見問題</h2>
